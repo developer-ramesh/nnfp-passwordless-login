@@ -1,6 +1,6 @@
 === NNFP – Passwordless Email OTP Login ===
 Contributors: developerramesh
-Tags: login, passwordless login, otp login, email login, user registration, security, acf supported
+Tags: login, passwordless login, otp base login, user login and registration, security, acf supported
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4

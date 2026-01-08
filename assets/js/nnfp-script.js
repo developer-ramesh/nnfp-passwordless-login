@@ -160,6 +160,10 @@ $(document).on('click', '.nnfp-open-login, .nnfp-open-register', function () {
 });
 
 $(document).on('click', '.nnfp-send-otp', function () {
+  var email = $('.nnfp-email').val();
+  if (!email || !isValidEmail(email)) {
+      return;
+  }
   var btn = $(this);
   btn.prop('disabled', true);
   btn.find('.nnfp-btn-text').text('Sending OTP...');
@@ -176,9 +180,9 @@ $(document).on('click', '.nnfp-send-otp', function(){
   var $status = $modal.find('.nnfp-status');
   var email = $modal.find('.nnfp-email').val() || '';
   email = email.trim();
-  if(!email){ $status.css('color','#ff3333').text('Please enter your email address'); return; }
-  if(!isValidEmail(email)){ $status.css('color','#ff3333').text('Please enter a valid email'); return; }
-  $status.css('color','#084e97').text('Submitting...');
+  if(!email){ $status.css('color','#ff3333').text('Please enter your email address.'); return; }
+  if(!isValidEmail(email)){ $status.css('color','#ff3333').text('Please enter a valid email.'); return; }
+  //$status.css('color','#084e97').text('Submitting...');
   sendOtpRequest(email, { mode: 'login' }, function(resp){
     $modal.data('nnfp_email', email);
     var html = '<div class="nnfp-txt-center"><button class="nnfp-close">&times;</button><h3 class="nnfp-title">Enter Code</h3>' + buildOtpBoxesHtml('') +
